@@ -44,3 +44,9 @@ validate cross-service runtime connectivity, publish images, or deploy.
 The planning container currently runs a basic Python HTTP server rather
 than a production planning API. Redis is provisioned in Compose but a
 durable background worker is not yet connected.
+
+## CI database correction
+
+The backend CI job provisions an isolated PostgreSQL 16 service container for each workflow run. It applies the repository migrations and creates a synthetic tenant administrator before running the backend suite. The credentials are test-only values scoped to the ephemeral GitHub Actions job; they are not production credentials and are not used by the local database. The database service is discarded with the runner after the job.
+
+The backend test job validates the database-backed login, refresh-token rotation, logout and access-revocation integration test. No external database, real customer data, or production secrets are required.

@@ -1,0 +1,33 @@
+services:
+  backend:
+    restart: unless-stopped
+    expose:
+      - "3000"
+
+  frontend:
+    restart: unless-stopped
+    expose:
+      - "3000"
+
+  analytics:
+    restart: unless-stopped
+    expose:
+      - "8000"
+
+  gateway:
+    build:
+      context: ./deployment/gateway
+      dockerfile: Dockerfile
+    container_name: supplysphere-production-gateway
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      backend:
+        condition: service_started
+      frontend:
+        condition: service_started
+      analytics:
+        condition: service_started
+    networks:
+      - supplysphere

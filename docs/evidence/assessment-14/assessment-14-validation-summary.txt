@@ -1,0 +1,30 @@
+SUPPLYSPHERE - ASSESSMENT 14
+Manufacturing Deployment
+Generated: 2026-12-15 10:12:48
+
+Validation:
+PASS - Required existing Compose services found.
+PASS - Backend container port detected: 3000.
+PASS - Frontend container port detected: 3000.
+PASS - Nginx frontend route configured.
+PASS - Nginx backend API route configured.
+PASS - Nginx analytics route configured.
+PASS - Gateway health route configured.
+PASS - Merged Docker Compose production configuration validated.
+PASS - Deployment documentation generated.
+PASS - Production environment template generated.
+
+Deployment status:
+Configuration validated only.
+No containers started or stopped.
+No database migrations executed.
+No volumes modified.
+No cloud deployment, DNS or TLS issuance performed.
+
+Artifacts:
+deployment/gateway/Dockerfile
+deployment/gateway/nginx.conf
+deployment/.env.production.example
+deployment/.gitignore
+docker-compose.production.yml
+docs/assessment-14-manufacturing-deployment.md

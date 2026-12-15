@@ -112,4 +112,44 @@ router.post(
   }
 );
 
+
+router.get(
+  "/quality-inspections",
+  requirePermission("quality_inspections:read"),
+  async (req, res) => {
+    try {
+      const result = await execution.listQualityInspections({
+        tenantId: tenant(req),
+        batchId: req.query.batchId,
+        limit: req.query.limit
+      });
+
+      return res.json({ success: true, data: result });
+    } catch (error) {
+      return sendError(res, error);
+    }
+  }
+);
+
+router.post(
+  "/batches/:batchId/inspect",
+  requirePermission("quality_inspections:write"),
+  async (req, res) => {
+    try {
+      const result = await execution.inspectAndReleaseBatch({
+        tenantId: tenant(req),
+        batchId: req.params.batchId,
+        inspectionNumber: req.body.inspectionNumber,
+        decision: req.body.decision,
+        notes: req.body.notes,
+        warehouseId: req.body.warehouseId,
+        idempotencyKey: idempotency(req)
+      });
+
+      return res.status(201).json({ success: true, data: result });
+    } catch (error) {
+      return sendError(res, error);
+    }
+  }
+);
 module.exports = router;

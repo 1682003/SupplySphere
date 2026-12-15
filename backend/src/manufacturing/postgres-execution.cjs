@@ -428,9 +428,237 @@ async function linkConsumedMaterialToBatch({
   });
 }
 
+
+async function inspectAndReleaseBatch({
+  tenantId,
+  batchId,
+  inspectionNumber,
+  decision,
+  notes,
+  warehouseId,
+  idempotencyKey
+}) {
+  requiredString(batchId, "batchId", 64);
+  requiredString(inspectionNumber, "inspectionNumber", 60);
+  requiredString(warehouseId, "warehouseId", 64);
+
+  if (!["passed", "rejected"].includes(decision)) {
+    throw new Error("Decision must be passed or rejected.");
+  }
+
+  if (notes !== undefined && notes !== null &&
+      (typeof notes !== "string" || notes.length > 1000)) {
+    throw new Error("Inspection notes must be a string of at most 1000 characters.");
+  }
+
+  const normalizedNotes = notes == null ? null : notes.trim();
+  const payload = {
+    batchId,
+    inspectionNumber,
+    decision,
+    notes: normalizedNotes,
+    warehouseId
+  };
+
+  return transaction(tenantId, async (client) => {
+    return idempotent(
+      client,
+      tenantId,
+      idempotencyKey,
+      "inspect_and_release_batch",
+      payload,
+      async () => {
+        const batchResult = await client.query(
+          `SELECT
+             b.id,
+             b.batch_number,
+             b.work_order_id,
+             b.quantity,
+             b.status,
+             wo.bom_id,
+             wo.planned_quantity,
+             wo.completed_quantity,
+             bom.product_item_id
+           FROM production_batches b
+           JOIN work_orders wo
+             ON wo.tenant_id = b.tenant_id
+            AND wo.id = b.work_order_id
+           JOIN bills_of_materials bom
+             ON bom.tenant_id = wo.tenant_id
+            AND bom.id = wo.bom_id
+           WHERE b.tenant_id = $1
+             AND b.id = $2
+           FOR UPDATE OF b, wo`,
+          [tenantId, batchId]
+        );
+
+        if (!batchResult.rowCount) {
+          throw new Error("Production batch not found.");
+        }
+
+        const batch = batchResult.rows[0];
+
+        if (batch.status !== "open") {
+          throw new Error("Batch is not awaiting quality inspection.");
+        }
+
+        const inspection = await client.query(
+          `INSERT INTO quality_inspections
+             (tenant_id, inspection_number, batch_id, result, notes)
+           VALUES ($1, $2, $3, $4, $5)
+           RETURNING id, inspection_number, batch_id, result, notes, inspected_at`,
+          [
+            tenantId,
+            inspectionNumber,
+            batchId,
+            decision === "passed" ? "passed" : "failed",
+            normalizedNotes
+          ]
+        );
+
+        if (decision === "rejected") {
+          await client.query(
+            `UPDATE production_batches
+             SET status = 'rejected'
+             WHERE tenant_id = $1 AND id = $2`,
+            [tenantId, batchId]
+          );
+
+          return {
+            batchId,
+            batchNumber: batch.batch_number,
+            status: "rejected",
+            inspection: inspection.rows[0],
+            finishedGoodsReceived: false,
+            reason: "Quality inspection failed."
+          };
+        }
+
+        const quantity = Number(batch.quantity);
+        const completed = Number(batch.completed_quantity);
+        const planned = Number(batch.planned_quantity);
+
+        if (!Number.isFinite(quantity) || quantity <= 0 ||
+            completed + quantity > planned + 0.0000001) {
+          throw new Error("Finished batch quantity exceeds remaining work-order quantity.");
+        }
+
+        const balance = await client.query(
+          `INSERT INTO inventory_balances
+             (tenant_id, warehouse_id, item_id, on_hand, reserved, updated_at)
+           VALUES ($1, $2, $3, $4, 0, NOW())
+           ON CONFLICT (warehouse_id, item_id)
+           DO UPDATE SET
+             on_hand = inventory_balances.on_hand + EXCLUDED.on_hand,
+             updated_at = NOW()
+           WHERE inventory_balances.tenant_id = EXCLUDED.tenant_id
+           RETURNING id, on_hand, reserved`,
+          [
+            tenantId,
+            warehouseId,
+            batch.product_item_id,
+            quantity
+          ]
+        );
+
+        if (!balance.rowCount) {
+          throw new Error("Finished-goods inventory balance could not be updated.");
+        }
+
+        const ledgerKey = `mfg:${tenantId}:${idempotencyKey}`;
+
+        if (ledgerKey.length > 120) {
+          throw new Error("Idempotency key is too long for inventory ledger.");
+        }
+
+        await client.query(
+          `INSERT INTO inventory_ledger
+             (tenant_id, warehouse_id, item_id, transaction_type,
+              quantity_delta, reference_type, reference_id, idempotency_key)
+           VALUES ($1, $2, $3, 'production', $4, 'production_batch', $5, $6)`,
+          [
+            tenantId,
+            warehouseId,
+            batch.product_item_id,
+            quantity,
+            batchId,
+            ledgerKey
+          ]
+        );
+
+        await client.query(
+          `UPDATE production_batches
+           SET status = 'completed',
+               produced_at = COALESCE(produced_at, NOW())
+           WHERE tenant_id = $1 AND id = $2`,
+          [tenantId, batchId]
+        );
+
+        const newCompleted = completed + quantity;
+
+        await client.query(
+          `UPDATE work_orders
+           SET completed_quantity = $3,
+               status = CASE
+                 WHEN $3 >= planned_quantity THEN 'completed'
+                 ELSE 'in_progress'
+               END
+           WHERE tenant_id = $1 AND id = $2`,
+          [tenantId, batch.work_order_id, newCompleted]
+        );
+
+        return {
+          batchId,
+          batchNumber: batch.batch_number,
+          status: "completed",
+          inspection: inspection.rows[0],
+          finishedGoodsReceived: true,
+          finishedItemId: batch.product_item_id,
+          warehouseId,
+          receivedQuantity: quantity,
+          inventory: balance.rows[0],
+          workOrderCompletedQuantity: newCompleted,
+          workOrderStatus: newCompleted >= planned ? "completed" : "in_progress"
+        };
+      }
+    );
+  });
+}
+
+async function listQualityInspections({ tenantId, batchId, limit = 50 }) {
+  requiredString(tenantId, "tenantId", 64);
+
+  const normalizedLimit = Math.max(1, Math.min(100, Number(limit) || 50));
+
+  return transaction(tenantId, async (client) => {
+    const values = [tenantId];
+    let where = "tenant_id = $1";
+
+    if (batchId) {
+      requiredString(batchId, "batchId", 64);
+      values.push(batchId);
+      where += " AND batch_id = $2";
+    }
+
+    values.push(normalizedLimit);
+
+    const result = await client.query(
+      `SELECT id, inspection_number, batch_id, result, notes, inspected_at
+       FROM quality_inspections
+       WHERE ${where}
+       ORDER BY inspected_at DESC
+       LIMIT $${values.length}`,
+      values
+    );
+
+    return result.rows;
+  });
+}
 module.exports = {
   reserveMaterials,
   consumeReservation,
   createProductionBatch,
-  linkConsumedMaterialToBatch
+  linkConsumedMaterialToBatch,
+  inspectAndReleaseBatch,
+  listQualityInspections
 };

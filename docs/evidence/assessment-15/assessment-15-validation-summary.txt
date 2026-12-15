@@ -1,0 +1,57 @@
+SUPPLYSPHERE - ASSESSMENT 15
+Manufacturing Incident Simulation
+Generated: 2026-12-15 10:14:14
+
+PASS - Isolated upstream outage injected.
+PASS - Health probe detected upstream unavailability.
+PASS - Upstream service recovery verified.
+PASS - Incident regression tests passed.
+PASS - Full backend regression suite passed.
+
+Simulation:
+SUPPLYSPHERE INCIDENT SIMULATION: PASS
+- Baseline: health endpoint returned HTTP 200.
+- Injected incident: upstream service stopped.
+- Detection: health probe failed while upstream was unavailable.
+- Recovery: restarted upstream returned HTTP 200.
+Failure detected: YES
+Recovery verified: YES
+Existing Docker containers modified: NO
+Database or volumes modified: NO
+
+Incident regression tests:
+âœ” service is healthy before incident injection (184.3304ms)
+âœ” health probe detects unavailable upstream (39.1924ms)
+âœ” health probe succeeds after service recovery (25.1063ms)
+âœ” unknown health paths do not produce false healthy results (7.3274ms)
+â„¹ tests 4
+â„¹ suites 0
+â„¹ pass 4
+â„¹ fail 0
+â„¹ cancelled 0
+â„¹ skipped 0
+â„¹ todo 0
+â„¹ duration_ms 848.2714
+
+Full backend suite:
+âœ” reservations are released when order is cancelled (0.5956ms)
+âœ” failed quality inspection sends order to rework (0.9983ms)
+âœ” tenant cannot access another tenant's work order (0.4097ms)
+âœ” tenant cannot reserve another tenant's material (0.5384ms)
+âœ” quality approval requires a passing inspection (0.694ms)
+âœ” event history records state transitions in version order (0.3535ms)
+âœ” invalid work order quantity is rejected (0.5478ms)
+â„¹ tests 102
+â„¹ suites 0
+â„¹ pass 102
+â„¹ fail 0
+â„¹ cancelled 0
+â„¹ skipped 0
+â„¹ todo 0
+â„¹ duration_ms 7289.2912
+
+Scope:
+Isolated local HTTP simulation only.
+No existing Docker containers stopped.
+No database or volumes modified.
+No real production outage simulated.

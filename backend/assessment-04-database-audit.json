@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Database connection",
+    "status": "PASS",
+    "details": "{\"database\":\"supplysphere\",\"user\":\"supplysphere_app\",\"version\":\"PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit\"}"
+  },
+  {
+    "name": "Migration registry structure",
+    "status": "PASS",
+    "details": "[{\"column_name\":\"version\",\"data_type\":\"character varying\",\"is_nullable\":\"NO\",\"column_default\":null},{\"column_name\":\"applied_at\",\"data_type\":\"timestamp with time zone\",\"is_nullable\":\"NO\",\"column_default\":\"now()\"}]"
+  },
+  {
+    "name": "Migration registry records",
+    "status": "PASS",
+    "details": "[{\"version\":\"001_initial_supply_chain_schema.sql\",\"applied_at\":\"2026-12-15T02:57:08.755Z\"}]"
+  },
+  {
+    "name": "Current public tables",
+    "status": "PASS",
+    "details": "[\"bills_of_materials\",\"bom_components\",\"goods_receipt_items\",\"goods_receipts\",\"inventory_balances\",\"inventory_ledger\",\"items\",\"material_reservations\",\"production_batches\",\"purchase_order_items\",\"purchase_orders\",\"quality_inspections\",\"schema_migrations\",\"suppliers\",\"warehouses\",\"work_orders\"]"
+  },
+  {
+    "name": "Authorization tables",
+    "status": "PASS",
+    "details": "[]"
+  },
+  {
+    "name": "Initial schema migration filename",
+    "status": "PASS",
+    "details": "[\"001_initial_supply_chain_schema.sql\",\"002_industrial_authorization.sql\"]"
+  },
+  {
+    "name": "Schema migration constraints",
+    "status": "PASS",
+    "details": "[{\"conname\":\"schema_migrations_pkey\",\"definition\":\"PRIMARY KEY (version)\"}]"
+  },
+  {
+    "name": "Existing auth migration status",
+    "status": "PASS",
+    "details": "{\"tenants\":null,\"users\":null,\"sessions\":null,\"audit\":null}"
+  },
+  {
+    "name": "Auth route module load",
+    "status": "PASS",
+    "details": "{\"routerType\":\"function\",\"stackLength\":4}"
+  },
+  {
+    "name": "Authorization middleware module load",
+    "status": "PASS",
+    "details": "[\"ROLES\",\"PERMISSIONS\",\"requireAuth\",\"requireRole\",\"requirePermission\",\"requireTenantResource\"]"
+  },
+  {
+    "name": "Seed script syntax",
+    "status": "PASS",
+    "details": "\"Syntax valid\""
+  },
+  {
+    "name": "Migration runner syntax",
+    "status": "PASS",
+    "details": "\"Syntax valid\""
+  }
+]

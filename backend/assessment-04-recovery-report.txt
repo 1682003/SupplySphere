@@ -1,0 +1,52 @@
+
+
+Check   : Load environment
+Status  : PASS
+Details : Database environment loaded.
+
+Check   : Inspect migration runner
+Status  : PASS
+Details : Runner inserts migration registry record.
+
+Check   : Repair duplicate migration registration
+Status  : PASS
+Details : Removed migration self-registration; runner owns registry insertion.
+
+Check   : Apply authorization migration
+Status  : PASS
+Details : Exit code 0
+
+Check   : Verify authorization tables exist
+Status  : PASS
+Details : All four required tables exist.
+
+Check   : Create or update bootstrap administrator
+Status  : PASS
+Details : Exit code 0
+
+Check   : Run complete backend test suite
+Status  : PASS
+Details : Exit code 0
+
+Check   : Run backend syntax checks
+Status  : PASS
+Details : Exit code 0
+
+Check   : Run database integrity verification
+Status  : PASS
+Details : Exit code 0
+
+Check   : Inspect auth route mounting
+Status  : PASS
+Details : Authentication route is mounted.
+
+Check   : Authentication route smoke tests
+Status  : FAIL
+Details : Authentication route smoke tests failed.
+
+Check   : Check bootstrap account without revealing password
+Status  : FAIL
+Details : Bootstrap account verification failed.
+
+
+

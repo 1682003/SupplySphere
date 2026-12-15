@@ -1,0 +1,27 @@
+{
+    "name":  "supplysphere-backend",
+    "version":  "1.0.0",
+    "private":  true,
+    "description":  "SupplySphere manufacturing REST API",
+    "main":  "src/server.js",
+    "scripts":  {
+                    "dev":  "node --watch src/server.js",
+                    "start":  "node src/server.js",
+                    "test":  "node --import ./tests/test-env.js --test",
+                    "lint":  "node --check src/server.js \u0026\u0026 node --check src/app.js \u0026\u0026 node --check src/routes/api.js \u0026\u0026 node --check src/routes/auth.js \u0026\u0026 node --check src/middleware/authorization.js",
+                    "db:migrate":  "node scripts/migrate.js",
+                    "db:verify":  "node scripts/verify-db.js",
+                    "auth:seed":  "node scripts/seed-auth-user.js"
+                },
+    "dependencies":  {
+                         "express":  "^5.1.0",
+                         "zod":  "^4.1.0",
+                         "pg":  "^8.16.3",
+                         "dotenv":  "^16.6.1",
+                         "bcryptjs":  "^3.0.2",
+                         "jsonwebtoken":  "^9.0.2"
+                     },
+    "devDependencies":  {
+                            "supertest":  "^7.1.4"
+                        }
+}

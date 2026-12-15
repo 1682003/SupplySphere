@@ -1,0 +1,8 @@
+# Default project ownership
+* @1682003
+
+# Security-sensitive configuration
+/.github/ @1682003
+/backend/src/middleware/ @1682003
+/backend/src/db/ @1682003
+/backend/db/migrations/ @1682003

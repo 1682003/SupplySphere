@@ -115,7 +115,7 @@ router.post(
 
 router.get(
   "/quality-inspections",
-  requirePermission("quality_inspections:read"),
+  requirePermission("quality:read"),
   async (req, res) => {
     try {
       const result = await execution.listQualityInspections({
@@ -133,7 +133,7 @@ router.get(
 
 router.post(
   "/batches/:batchId/inspect",
-  requirePermission("quality_inspections:write"),
+  requirePermission("quality:write"),
   async (req, res) => {
     try {
       const result = await execution.inspectAndReleaseBatch({

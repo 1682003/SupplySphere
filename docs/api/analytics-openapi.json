@@ -1,0 +1,584 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SupplySphere Operations Analytics",
+    "description": "Read-only manufacturing analytics for production, inventory, quality, supplier performance and work-center capacity. The service analyzes validated snapshots and does not own operational records.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Operations"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "tags": [
+          "Operations"
+        ],
+        "summary": "Readiness",
+        "operationId": "readiness_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/production-summary": {
+      "post": {
+        "tags": [
+          "Production"
+        ],
+        "summary": "Production Summary",
+        "operationId": "production_summary_api_v1_analytics_production_summary_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductionSummaryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/inventory-risk": {
+      "post": {
+        "tags": [
+          "Inventory"
+        ],
+        "summary": "Inventory Risk",
+        "operationId": "inventory_risk_api_v1_analytics_inventory_risk_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InventoryRiskRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/quality-yield": {
+      "post": {
+        "tags": [
+          "Quality"
+        ],
+        "summary": "Quality Yield",
+        "operationId": "quality_yield_api_v1_analytics_quality_yield_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QualityYieldRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/supplier-performance": {
+      "post": {
+        "tags": [
+          "Procurement"
+        ],
+        "summary": "Supplier Performance",
+        "operationId": "supplier_performance_api_v1_analytics_supplier_performance_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupplierPerformanceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/capacity-utilization": {
+      "post": {
+        "tags": [
+          "Production"
+        ],
+        "summary": "Capacity Utilization",
+        "operationId": "capacity_utilization_api_v1_analytics_capacity_utilization_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CapacityUtilizationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CapacityRecord": {
+        "properties": {
+          "work_center_id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Work Center Id"
+          },
+          "available_hours": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Available Hours"
+          },
+          "scheduled_hours": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Scheduled Hours"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "work_center_id",
+          "available_hours",
+          "scheduled_hours"
+        ],
+        "title": "CapacityRecord"
+      },
+      "CapacityUtilizationRequest": {
+        "properties": {
+          "work_centers": {
+            "items": {
+              "$ref": "#/components/schemas/CapacityRecord"
+            },
+            "type": "array",
+            "maxItems": 10000,
+            "minItems": 1,
+            "title": "Work Centers"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "work_centers"
+        ],
+        "title": "CapacityUtilizationRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "InventoryItem": {
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Item Id"
+          },
+          "on_hand": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "On Hand"
+          },
+          "reserved": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Reserved"
+          },
+          "reorder_point": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Reorder Point"
+          },
+          "daily_usage": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Daily Usage"
+          },
+          "lead_time_days": {
+            "type": "integer",
+            "maximum": 3650.0,
+            "minimum": 0.0,
+            "title": "Lead Time Days"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "item_id",
+          "on_hand",
+          "reserved",
+          "reorder_point",
+          "daily_usage",
+          "lead_time_days"
+        ],
+        "title": "InventoryItem"
+      },
+      "InventoryRiskRequest": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/InventoryItem"
+            },
+            "type": "array",
+            "maxItems": 10000,
+            "minItems": 1,
+            "title": "Items"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "InventoryRiskRequest"
+      },
+      "ProductionOrder": {
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Order Id"
+          },
+          "status": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Status"
+          },
+          "planned_quantity": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Planned Quantity"
+          },
+          "completed_quantity": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Completed Quantity"
+          },
+          "due_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Due Date"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "order_id",
+          "status",
+          "planned_quantity",
+          "completed_quantity",
+          "due_date"
+        ],
+        "title": "ProductionOrder"
+      },
+      "ProductionSummaryRequest": {
+        "properties": {
+          "orders": {
+            "items": {
+              "$ref": "#/components/schemas/ProductionOrder"
+            },
+            "type": "array",
+            "maxItems": 10000,
+            "minItems": 1,
+            "title": "Orders"
+          },
+          "as_of_date": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of Date"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "orders",
+          "as_of_date"
+        ],
+        "title": "ProductionSummaryRequest"
+      },
+      "QualityInspection": {
+        "properties": {
+          "inspection_id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Inspection Id"
+          },
+          "inspected_quantity": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Inspected Quantity"
+          },
+          "passed_quantity": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Passed Quantity"
+          },
+          "failed_quantity": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Failed Quantity"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "inspection_id",
+          "inspected_quantity",
+          "passed_quantity",
+          "failed_quantity"
+        ],
+        "title": "QualityInspection"
+      },
+      "QualityYieldRequest": {
+        "properties": {
+          "inspections": {
+            "items": {
+              "$ref": "#/components/schemas/QualityInspection"
+            },
+            "type": "array",
+            "maxItems": 10000,
+            "minItems": 1,
+            "title": "Inspections"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "inspections"
+        ],
+        "title": "QualityYieldRequest"
+      },
+      "SupplierDelivery": {
+        "properties": {
+          "delivery_id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Delivery Id"
+          },
+          "ordered_quantity": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Ordered Quantity"
+          },
+          "received_quantity": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Received Quantity"
+          },
+          "on_time": {
+            "type": "boolean",
+            "title": "On Time"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "delivery_id",
+          "ordered_quantity",
+          "received_quantity",
+          "on_time"
+        ],
+        "title": "SupplierDelivery"
+      },
+      "SupplierPerformanceRequest": {
+        "properties": {
+          "deliveries": {
+            "items": {
+              "$ref": "#/components/schemas/SupplierDelivery"
+            },
+            "type": "array",
+            "maxItems": 10000,
+            "minItems": 1,
+            "title": "Deliveries"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "deliveries"
+        ],
+        "title": "SupplierPerformanceRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "generatedAt": "2026-12-15T04:41:16.094Z",
+  "extraction": "Static source inspection of Express route declarations",
+  "routeCount": 23,
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/${path}",
+      "source": "backend/src/routes/api.js",
+      "line": 80,
+      "registration": "router"
+    },
+    {
+      "method": "GET",
+      "path": "/${path}/:id",
+      "source": "backend/src/routes/api.js",
+      "line": 86,
+      "registration": "router"
+    },
+    {
+      "method": "POST",
+      "path": "/${path}",
+      "source": "backend/src/routes/api.js",
+      "line": 91,
+      "registration": "router"
+    },
+    {
+      "method": "GET",
+      "path": "/purchase-orders",
+      "source": "backend/src/routes/api.js",
+      "line": 140,
+      "registration": "router"
+    },
+    {
+      "method": "GET",
+      "path": "/purchase-orders/:id",
+      "source": "backend/src/routes/api.js",
+      "line": 145,
+      "registration": "router"
+    },
+    {
+      "method": "POST",
+      "path": "/purchase-orders",
+      "source": "backend/src/routes/api.js",
+      "line": 149,
+      "registration": "router"
+    },
+    {
+      "method": "POST",
+      "path": "/purchase-orders/:id/submit",
+      "source": "backend/src/routes/api.js",
+      "line": 175,
+      "registration": "router"
+    },
+    {
+      "method": "GET",
+      "path": "/goods-receipts",
+      "source": "backend/src/routes/api.js",
+      "line": 188,
+      "registration": "router"
+    },
+    {
+      "method": "POST",
+      "path": "/goods-receipts",
+      "source": "backend/src/routes/api.js",
+      "line": 193,
+      "registration": "router"
+    },
+    {
+      "method": "GET",
+      "path": "/inventory",
+      "source": "backend/src/routes/api.js",
+      "line": 274,
+      "registration": "router"
+    },
+    {
+      "method": "GET",
+      "path": "/inventory/:id",
+      "source": "backend/src/routes/api.js",
+      "line": 289,
+      "registration": "router"
+    },
+    {
+      "method": "POST",
+      "path": "/inventory/:id/adjust",
+      "source": "backend/src/routes/api.js",
+      "line": 293,
+      "registration": "router"
+    },
+    {
+      "method": "GET",
+      "path": "/work-orders",
+      "source": "backend/src/routes/api.js",
+      "line": 322,
+      "registration": "router"
+    },
+    {
+      "method": "POST",
+      "path": "/work-orders",
+      "source": "backend/src/routes/api.js",
+      "line": 327,
+      "registration": "router"
+    },
+    {
+      "method": "POST",
+      "path": "/work-orders/:id/status",
+      "source": "backend/src/routes/api.js",
+      "line": 345,
+      "registration": "router"
+    },
+    {
+      "method": "GET",
+      "path": "/quality-inspections",
+      "source": "backend/src/routes/api.js",
+      "line": 370,
+      "registration": "router"
+    },
+    {
+      "method": "POST",
+      "path": "/quality-inspections",
+      "source": "backend/src/routes/api.js",
+      "line": 375,
+      "registration": "router"
+    },
+    {
+      "method": "GET",
+      "path": "/dispatches",
+      "source": "backend/src/routes/api.js",
+      "line": 394,
+      "registration": "router"
+    },
+    {
+      "method": "POST",
+      "path": "/dispatches",
+      "source": "backend/src/routes/api.js",
+      "line": 399,
+      "registration": "router"
+    },
+    {
+      "method": "POST",
+      "path": "/login",
+      "source": "backend/src/routes/auth.js",
+      "line": 62,
+      "registration": "router"
+    },
+    {
+      "method": "POST",
+      "path": "/refresh",
+      "source": "backend/src/routes/auth.js",
+      "line": 188,
+      "registration": "router"
+    },
+    {
+      "method": "POST",
+      "path": "/logout",
+      "source": "backend/src/routes/auth.js",
+      "line": 287,
+      "registration": "router"
+    },
+    {
+      "method": "GET",
+      "path": "/me",
+      "source": "backend/src/routes/auth.js",
+      "line": 322,
+      "registration": "router"
+    }
+  ]
+}

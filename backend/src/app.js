@@ -34,6 +34,7 @@ app.get("/ready", (req, res) => {
 });
 
 app.use("/api/v1/auth", auth);
+app.use("/api/v1/manufacturing", require("./routes/manufacturing"));
 app.use("/api/v1", api);
 app.use(notFound);
 app.use(errorHandler);

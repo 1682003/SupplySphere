@@ -1,3 +1,9 @@
+-- Ensure the baseline tenant exists before tenant isolation is enabled.
+-- This makes fresh database migrations deterministic and repeatable.
+INSERT INTO tenants (tenant_slug, name, status)
+VALUES ('supplysphere-demo', 'SupplySphere Demo Tenant', 'active')
+ON CONFLICT (tenant_slug)
+DO UPDATE SET status = 'active';
 DO $$
 DECLARE
     demo_tenant UUID;

@@ -50,3 +50,7 @@ durable background worker is not yet connected.
 The backend CI job provisions an isolated PostgreSQL 16 service container for each workflow run. It applies the repository migrations and creates a synthetic tenant administrator before running the backend suite. The credentials are test-only values scoped to the ephemeral GitHub Actions job; they are not production credentials and are not used by the local database. The database service is discarded with the runner after the job.
 
 The backend test job validates the database-backed login, refresh-token rotation, logout and access-revocation integration test. No external database, real customer data, or production secrets are required.
+
+## PostgreSQL migration failure correction
+
+The first GitHub Actions run exposed an ordering defect: migration 003 enabled tenant isolation but assumed the `supplysphere-demo` tenant already existed. A fresh CI database did not contain that tenant. Migration 003 now creates or reactivates the baseline tenant idempotently before applying row-level security. The migration runner can therefore initialize a fresh database without relying on an undocumented manual seed step.

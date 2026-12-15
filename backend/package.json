@@ -7,7 +7,7 @@
     "scripts":  {
                     "dev":  "node --watch src/server.js",
                     "start":  "node src/server.js",
-                    "test":  "node --import ./tests/test-env.js --test",
+                    "test":  "node --import ./tests/test-env.js --test ./test/api.test.js ./tests/auth.integration.test.js ./tests/authorization.test.js ./tests/incidents/incident-recovery.test.cjs ./tests/integrations/supply-chain-integrations.test.cjs ./tests/integrations/warehouse-data.test.cjs ./tests/manufacturing/manufacturing-execution.test.cjs ./tests/workflows/production-workflow.test.cjs \u0026\u0026 node scripts/test-manufacturing-postgres.js \u0026\u0026 node scripts/test-cross-tenant-batch-inputs.js",
                     "lint":  "node --check src/server.js \u0026\u0026 node --check src/app.js \u0026\u0026 node --check src/routes/api.js \u0026\u0026 node --check src/routes/auth.js \u0026\u0026 node --check src/middleware/authorization.js",
                     "db:migrate":  "node scripts/migrate.js",
                     "db:verify":  "node scripts/verify-db.js",
